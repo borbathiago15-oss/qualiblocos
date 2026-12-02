@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PRÉVIA: remover a linha abaixo quando o site for aprovado e publicado de verdade -->
+<meta name="robots" content="noindex, nofollow">
+<title>QualiBlocos · Blocos de concreto direto da fábrica</title>
+<meta name="description" content="Fábrica de blocos de concreto: bloco estrutural, bloco de vedação, canaletas e cobogós. Calcule a quantidade e peça seu orçamento direto com a fábrica.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-3.7A8.5 8.5 0 1 1 20 11.5z"/><path d="M9 8.6c.3 2.6 2.4 4.9 5.2 5.6l1.2-1.3 2 .9-.4 1.8c-4.3.3-8.8-3.6-9.3-8l1.8-.6.9 1.9z" stroke-width="1.3"/></g></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-block" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9l9-4 9 4-9 4z"/><path d="M3 9v7l9 4 9-4V9M12 13v7"/></g></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M3 15h18M9 5v5M15 10v5M9 15v4"/></g></symbol>
+  <symbol id="i-chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="8" width="19" height="8" rx="1"/><path d="M6 8v3M9.5 8v4M13 8v3M16.5 8v4"/></g></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  <symbol id="i-rot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></g></symbol>
+</svg>
+
+<a class="sr" href="#main">Ir para o conteúdo</a>
+<div class="pv"><b>Prévia de aprovação</b> · Itens “validar” aguardam a QualiBlocos. Imagens provisórias: serão trocadas pelas fotos da fábrica.</div>
+
+<header class="hd" id="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="QualiBlocos — início"><img src="img/lockup-h-color.png" alt="QualiBlocos" width="182" height="38"></a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#produtos">Produtos</a>
+      <a href="#calculadora">Calculadora</a>
+      <a href="#para-empresas">Para empresas</a>
+      <a href="#contato">Onde estamos</a>
+    </nav>
+    <a class="btn btn-y btn-s hcta" href="#orcamento"><svg class="ic"><use href="#i-doc"/></svg>Solicitar orçamento <span class="n" data-cartn></span></a>
+    <button class="menu-btn" type="button" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="sheet"><svg class="ic"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<!-- menu mobile: irmão do header -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="bk" data-close></div>
+  <div class="pn">
+    <div class="grab"></div>
+    <nav aria-label="Menu principal">
+      <a href="#inicio">Início</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#calculadora">Calculadora</a>
+      <a href="#para-empresas">Para empresas</a>
+      <a href="#contato">Onde estamos</a>
+    </nav>
+    <a class="btn btn-y" href="#orcamento"><svg class="ic"><use href="#i-doc"/></svg>Solicitar orçamento</a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ============ INÍCIO ============ -->
+<div class="route" data-route="inicio" data-title="QualiBlocos · Fábrica de blocos de concreto em Santa Rita – PB">
+  <section class="hero masonry">
+    <div class="wrap">
+      <div>
+        <span class="kick">Fábrica em Santa Rita · Paraíba</span>
+        <h1>Da pequena obra à grande construção.</h1>
+        <p class="lead">Bloco estrutural, bloco de vedação, canaletas e cobogós de fabricação própria. Calcule quanto sua parede precisa e mande o pedido direto para a fábrica pelo WhatsApp.</p>
+        <div class="ctas">
+          <a class="btn btn-y" href="#orcamento"><svg class="ic"><use href="#i-doc"/></svg>Solicitar orçamento</a>
+          <a class="lnk" href="#calculadora" style="padding:0 8px">Calcular minha parede<svg class="ic arr"><use href="#i-arr"/></svg></a>
+        </div>
+      </div>
+      <aside class="ficha" aria-label="Linha de produtos e contato">
+        <div class="fh"><b>Linha de produtos</b><span class="mono">L × A × C (cm)</span></div>
+        <ul data-ficha></ul>
+        <div class="ff">
+          <a href="#contato"><svg class="ic"><use href="#i-pin"/></svg><span><b>Rua RO PB-004, Galpão 01</b>Centro, Santa Rita – PB</span></a>
+          <a href="https://wa.me/5583996194051?text=Ol%C3%A1%2C%20QualiBlocos!"><svg class="ic"><use href="#i-wa"/></svg><span><b>(83) 99619-4051</b>WhatsApp da fábrica</span></a>
+        </div>
+      </aside>
+    </div>
+    <div class="wrap">
+      <div class="facts">
+        <div><b>Fabricação própria</b><span>Quem fabrica responde pelo bloco que entrega</span></div>
+        <div><b>Grande João Pessoa</b><span>Galpão em Santa Rita, com acesso para caminhões</span></div>
+        <div><b>Pedido sem cadastro</b><span>Monte o orçamento no site e envie pelo WhatsApp</span></div>
+      </div>
+    </div>
+  </section>
+
+  <figure class="fband" data-temp>
+    <img src="img/i-fabrica.webp" alt="Pátio de fábrica com blocos de concreto em cura" loading="lazy" width="1536" height="1024">
+    <figcaption><div class="wrap"><b>Do pátio de cura direto para a sua obra.</b></div></figcaption>
+  </figure>
+
+  <section class="sec" id="h-prod">
+    <div class="wrap">
+      <div class="sec-h rv">
+        <h2>Cada bloco tem uma função na parede.</h2>
+        <p>Medidas, onde usar e o que combina com cada peça. Escolha e peça o orçamento.</p>
+      </div>
+      <div class="pgrid" data-cards></div>
+    </div>
+  </section>
+
+  <section class="sec paper" id="h-cmp">
+    <div class="wrap">
+      <div class="sec-h rv">
+        <h2>Estrutural ou vedação? A resposta está no projeto.</h2>
+        <p>É a dúvida mais comum no balcão. Comprar o bloco errado custa a parede inteira.</p>
+      </div>
+      <div class="cmp rv">
+        <div class="cmp-c">
+          <span class="mono">14 × 19 × 39 cm</span>
+          <h3>Bloco estrutural</h3>
+          <dl>
+            <dt>Função</dt><dd>A parede segura a laje e o telhado</dd>
+            <dt>Quando usar</dt><dd>Casa ou prédio em alvenaria estrutural</dd>
+            <dt>Canaleta</dt><dd>Canaleta 14</dd>
+            <dt>Atenção</dt><dd>Classe e resistência vêm do projeto do engenheiro</dd>
+          </dl>
+          <a class="lnk" href="#bloco-estrutural">Ver bloco estrutural<svg class="ic"><use href="#i-arr"/></svg></a>
+        </div>
+        <div class="cmp-c">
+          <span class="mono">09 × 19 × 39 cm</span>
+          <h3>Bloco de vedação</h3>
+          <dl>
+            <dt>Função</dt><dd>Fecha e divide; quem segura são pilares e vigas</dd>
+            <dt>Quando usar</dt><dd>Casa com estrutura de concreto, muros, reformas</dd>
+            <dt>Canaleta</dt><dd>Canaleta 09</dd>
+            <dt>Atenção</dt><dd>Nunca em parede que sustenta laje</dd>
+          </dl>
+          <a class="lnk" href="#bloco-de-vedacao">Ver bloco de vedação<svg class="ic"><use href="#i-arr"/></svg></a>
+        </div>
+      </div>
+      <p class="cmp-q rv">Ainda na dúvida? <a href="https://wa.me/5583996194051?text=Ol%C3%A1%2C%20QualiBlocos!%20Tenho%20d%C3%BAvida%20sobre%20qual%20bloco%20usar.">Mande a foto do projeto no WhatsApp</a> e a fábrica indica.</p>
+    </div>
+  </section>
+
+  <section class="sec masonry" style="padding:88px 0">
+    <div class="wrap">
+      <div class="teaser rv">
+        <div>
+          <h2 style="margin:0 0 14px">Quanto sua obra precisa?</h2>
+          <p class="lead" style="margin-bottom:26px">Informe o comprimento das paredes, a altura e quantas portas e janelas. A conta sai em blocos e canaletas, com a sobra para quebra, e vai direto para o orçamento.</p>
+          <a class="btn btn-n" href="#calculadora"><svg class="ic"><use href="#i-calc"/></svg>Calcular minha parede</a>
+        </div>
+        <img class="teaserimg" src="img/i-vaos.webp" alt="Parede de blocos de concreto com vãos de janela e porta">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark pjbg" style="padding:96px 0">
+    <img class="bgimg" src="img/i-paletes.webp" alt="">
+    <div class="wrap">
+      <div class="pjstrip rv">
+        <div>
+          <h2>Construtora, empreiteira ou depósito?</h2>
+          <p>Compra em volume tem proposta própria: diga o volume, a frequência e onde entregar. São 3 etapas e a proposta chega pelo WhatsApp.</p>
+        </div>
+        <a class="btn btn-y" href="#para-empresas">Pedir proposta comercial<svg class="ic arr"><use href="#i-arr"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="h-onde">
+    <div class="wrap">
+      <div class="sec-h rv">
+        <h2>Onde estamos e para onde entregamos.</h2>
+        <p>Galpão em Santa Rita, na Grande João Pessoa. Informe o CEP da obra e a equipe confirma frete e prazo.</p>
+      </div>
+      <div class="onde">
+        <div class="panel rv" style="padding-top:0;overflow:hidden"><img class="ondeimg" src="img/i-palete.webp" alt="Paletes de blocos de concreto prontos para entrega">
+          <ul class="qlist" style="margin:0">
+            <li style="border-top:0"><svg class="ic"><use href="#i-pin"/></svg><div><b>Fábrica</b><span>Rua RO PB-004, s/n, Quadra 0, Lote Gleba 02, Galpão 01 · Centro, Santa Rita – PB · CEP 58300-970</span><a class="lnk" data-maps href="#">Abrir no Google Maps<svg class="ic"><use href="#i-arr"/></svg></a></div></li>
+            <li><svg class="ic"><use href="#i-wa"/></svg><div><b>WhatsApp</b><a href="https://wa.me/5583996194051">(83) 99619-4051</a></div></li>
+            <li data-if="horario"><svg class="ic"><use href="#i-info"/></svg><div><b>Atendimento</b><span data-info="horario"></span></div></li>
+          </ul>
+        </div>
+        <form class="panel rv" id="regForm" novalidate>
+          <h3>Entregam na minha obra?</h3>
+          <p class="sub">Digite o CEP da obra.</p>
+          <div class="row2">
+            <div class="fld"><label for="rCep">CEP da obra</label><input id="rCep" required inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"></div>
+            <div class="fld"><label for="rCid">Cidade</label><input id="rCid" required autocomplete="address-level2"></div>
+          </div>
+          <div class="status" id="regStatus" aria-live="polite"><span class="dot"></span><span>O estado aparece aqui quando o CEP estiver completo.</span></div>
+          <div class="err" id="regErr" role="alert">Informe um CEP válido e a cidade.</div>
+          <a class="btn btn-n" id="regSend" href="https://wa.me/5583996194051" style="width:100%"><svg class="ic"><use href="#i-wa"/></svg>Confirmar entrega com a fábrica</a>
+          <p class="sub" style="margin:12px 0 0;font-size:.85rem">Frete e prazo são informados pela equipe comercial para cada pedido.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+  <section class="sec paper" data-if="depoimentos" id="h-prova"><div class="wrap"><h2 style="margin-bottom:32px">Quem já comprou</h2><div class="dep" data-dep></div></div></section>
+  <div data-band></div>
+</div>
+
+<!-- ============ PRODUTOS ============ -->
+<div class="route" data-route="produtos" data-title="Produtos · QualiBlocos">
+  <section class="ph masonry"><div class="wrap">
+    <nav class="crumb" aria-label="Você está em"><a href="#inicio">Início</a><span aria-hidden="true">/</span><span>Produtos</span></nav>
+    <h1>Linha de produtos</h1>
+    <p class="lead">Blocos de concreto, canaletas e cobogós. Escolha pelo uso: cada produto tem medidas, aplicações e orçamento direto com a fábrica.</p>
+  </div></section>
+  <section class="sec" style="padding-top:56px"><div class="wrap">
+    <div class="pgrid" data-cards="all"></div>
+    <p class="estim" style="margin-top:22px">Medidas nominais em centímetros (largura × altura × comprimento), conforme o catálogo da QualiBlocos <span class="val">validar</span>. Os desenhos são modelos 3D feitos com essas medidas; fotos dos produtos entram quando a fábrica enviar.</p>
+  </div></section>
+  <div data-band></div>
+</div>
+
+<!-- ============ PÁGINAS DE PRODUTO (renderizadas pelo app.js) ============ -->
+<div class="route" data-route="bloco-estrutural" data-title="Bloco estrutural 14×19×39 · QualiBlocos" data-prod="est14"></div>
+<div class="route" data-route="bloco-de-vedacao" data-title="Bloco de vedação 09×19×39 · QualiBlocos" data-prod="ved09"></div>
+<div class="route" data-route="canaletas" data-title="Canaletas 09 e 14 · QualiBlocos" data-prod="can14"></div>
+<div class="route" data-route="cobogos" data-title="Cobogós · QualiBlocos" data-prod="cob"></div>
+
+<!-- ============ CALCULADORA ============ -->
+<div class="route" data-route="calculadora" data-title="Quanto sua obra precisa? · Calculadora de blocos · QualiBlocos">
+  <section class="ph masonry"><div class="wrap">
+    <nav class="crumb" aria-label="Você está em"><a href="#inicio">Início</a><span aria-hidden="true">/</span><span>Calculadora</span></nav>
+    <h1>Quanto sua obra precisa?</h1>
+    <p class="lead">Três respostas: qual bloco, quanto de parede, quantas portas e janelas. A quantidade aparece na hora.</p>
+  </div></section>
+  <section class="sec" style="padding-top:48px"><div class="wrap">
+    <div class="calc">
+      <form class="panel" id="calcForm" novalidate>
+        <p class="lbl" style="margin-bottom:8px">1. Qual bloco?</p>
+        <div class="bpick" id="bpick" role="group" aria-label="Tipo de bloco"></div>
+        <div class="mode" role="group" aria-label="Forma de calcular"><button type="button" data-mode="rapido" aria-pressed="true">Conta rápida</button><button type="button" data-mode="det" aria-pressed="false">Parede por parede</button></div>
+        <div id="mRapido">
+          <p class="lbl" style="margin-bottom:8px">2. Suas paredes</p>
+          <div class="row2">
+            <div class="fld"><label for="qL">Comprimento somado (m)</label><input id="qL" type="number" inputmode="decimal" min="0.4" max="500" step="0.1" value="20"><span class="hint">Some as paredes da planta. Ex.: 4 + 3 + 4 + 3 = 14 m.</span></div>
+            <div class="fld"><label for="qH">Altura (m)</label><input id="qH" type="number" inputmode="decimal" min="0.2" max="6" step="0.01" value="2.8"><span class="hint">Pé-direito comum: 2,80 m.</span></div>
+          </div>
+          <div class="row2">
+            <div class="fld"><label for="qP">Portas</label><input id="qP" type="number" inputmode="numeric" min="0" max="40" step="1" value="2"><span class="hint">Considera 0,80 × 2,10 m.</span></div>
+            <div class="fld"><label for="qJ">Janelas</label><input id="qJ" type="number" inputmode="numeric" min="0" max="40" step="1" value="2"><span class="hint">Considera 1,20 × 1,00 m.</span></div>
+          </div>
+        </div>
+        <div id="mDet" hidden>
+          <p class="lbl" style="margin-bottom:8px">2. Paredes</p>
+          <div class="wtabs" id="wtabs" role="group" aria-label="Paredes"></div>
+          <div class="row2">
+            <div class="fld"><label for="wL">Comprimento (m)</label><input id="wL" type="number" inputmode="decimal" min="0.4" max="60" step="0.01"></div>
+            <div class="fld"><label for="wH">Altura (m)</label><input id="wH" type="number" inputmode="decimal" min="0.2" max="6" step="0.01"></div>
+          </div>
+          <p class="lbl" style="margin:6px 0 8px">Portas e janelas desta parede</p>
+          <div id="opns"></div>
+          <div class="miniadd"><button type="button" data-addop="porta">+ Porta</button><button type="button" data-addop="janela">+ Janela</button></div>
+        </div>
+        <p class="lbl" style="margin:6px 0 8px">3. Ajustes</p>
+        <div class="row2">
+          <div class="fld"><label for="perda">Sobra para quebra</label><select id="perda"><option value="0">Sem sobra</option><option value="0.05" selected>5% (recomendado)</option><option value="0.1">10%</option></select></div>
+          <div class="fld"><label for="junta">Massa entre os blocos</label><select id="junta"><option value="0.8">8 mm</option><option value="1" selected>1 cm (padrão)</option><option value="1.2">12 mm</option></select></div>
+        </div>
+        <label class="cbx"><input type="checkbox" id="cinta" checked><span>Incluir canaletas para a cinta no topo das paredes</span></label>
+      </form>
+      <div class="viz quick" id="viz" aria-live="polite">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap"><b id="vizTitle">Parede 1</b><span class="tag" style="background:var(--cim);color:var(--ink-2)" id="vizMod">módulo 40 × 20 cm</span></div>
+        <svg class="wallsvg" id="wallSvg" role="img" aria-label="Desenho da parede com os blocos"></svg>
+        <div class="res" id="calcRes">
+          <div class="big"><b>Blocos</b><span id="rBlk">0</span></div>
+          <div><b>Canaletas</b><span id="rCan">0</span></div>
+          <div><b>Área líquida</b><span id="rArea">0</span></div>
+        </div>
+        <button class="btn btn-y" type="button" id="calcAdd" style="width:100%"><svg class="ic"><use href="#i-doc"/></svg>Adicionar ao orçamento</button>
+        <p class="estim"><b>É uma estimativa.</b> A conta é feita fileira por fileira; bloco cortado conta como inteiro. A fábrica confere a quantidade final no orçamento.</p>
+        <div class="params" id="params"></div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ PARA EMPRESAS ============ -->
+<div class="route" data-route="para-empresas" data-title="Para empresas · Proposta comercial · QualiBlocos">
+  <section class="ph dark masonry-d" style="border:0"><div class="wrap">
+    <nav class="crumb" aria-label="Você está em"><a href="#inicio" style="color:#B9BEC8">Início</a><span aria-hidden="true">/</span><span>Para empresas</span></nav>
+    <h1>Sua obra precisa de fornecimento confiável.</h1>
+    <p class="lead">Três etapas: quem é a empresa, o que precisa e onde entregar. A proposta com preço, frete e prazo volta pelo WhatsApp.</p>
+  </div></section>
+  <section class="sec" style="padding-top:48px"><div class="wrap">
+    <div class="wiz">
+      <ol class="wsteps" id="wsteps"><li><i>01</i>Empresa</li><li><i>02</i>Produtos e prazo</li><li><i>03</i>Entrega e envio</li></ol>
+      <form class="panel" id="pjForm" novalidate>
+        <div class="prog"><i id="pjProg"></i></div>
+        <div class="wstep" data-s="0">
+          <h3>Quem pede a proposta</h3><p class="sub">Dados para a equipe comercial responder.</p>
+          <div class="row2"><div class="fld"><label for="pjEmp">Empresa</label><input id="pjEmp" required autocomplete="organization"></div><div class="fld"><label for="pjCnpj">CNPJ</label><input id="pjCnpj" required inputmode="numeric" placeholder="00.000.000/0000-00" maxlength="18"></div></div>
+          <div class="row2"><div class="fld"><label for="pjNome">Seu nome</label><input id="pjNome" required autocomplete="name"></div><div class="fld"><label for="pjTel">WhatsApp</label><input id="pjTel" required inputmode="tel" autocomplete="tel" placeholder="(83) 9 0000-0000"></div></div>
+          <div class="row2"><div class="fld"><label for="pjTipo">Tipo de empresa</label><select id="pjTipo"><option>Construtora</option><option>Incorporadora</option><option>Empreiteira</option><option>Depósito / revenda de materiais</option><option>Outro</option></select></div><div class="fld"><label for="pjMail">E-mail (opcional)</label><input id="pjMail" type="email" autocomplete="email"></div></div>
+        </div>
+        <div class="wstep" data-s="1">
+          <h3>Produtos, volume e prazo</h3><p class="sub">Pode ser aproximado.</p>
+          <div id="pjItems"></div>
+          <div class="miniadd"><button type="button" id="pjAddItem">+ Outro produto</button></div>
+          <div class="row3"><div class="fld"><label for="pjFreq">Como compra</label><select id="pjFreq"><option>Compra única (uma obra)</option><option>Entregas por etapa da obra</option><option>Reposição semanal</option><option>Reposição quinzenal</option><option>Reposição mensal</option></select></div><div class="fld"><label for="pjIni">Primeira entrega</label><input id="pjIni" type="month"></div><div class="fld"><label for="pjDur">Duração</label><select id="pjDur"><option>Até 1 mês</option><option>1 a 3 meses</option><option>3 a 6 meses</option><option>Mais de 6 meses</option></select></div></div>
+        </div>
+        <div class="wstep" data-s="2">
+          <h3>Onde entregar</h3><p class="sub">Para a fábrica calcular o frete.</p>
+          <div class="row3"><div class="fld"><label for="pjCep">CEP</label><input id="pjCep" required inputmode="numeric" placeholder="00000-000" maxlength="9"></div><div class="fld"><label for="pjCid">Cidade</label><input id="pjCid" required autocomplete="address-level2"></div><div class="fld"><label for="pjUf">UF</label><select id="pjUf" required></select></div></div>
+          <div class="fld"><label for="pjDesc">Descarga no local</label><select id="pjDesc"><option>Ainda não sei</option><option>Tem empilhadeira ou munck</option><option>Descarga manual</option><option>Acesso restrito para caminhão</option></select></div>
+          <div class="fld"><label for="pjObs">Observações (opcional)</label><textarea id="pjObs" style="min-height:80px" placeholder="Etapas, quantidade por entrega, outras informações"></textarea></div>
+          <details class="rvw"><summary>Ver a mensagem que será enviada</summary><div class="review" id="pjReview"></div></details>
+          <label class="cbx" style="margin-top:14px"><input type="checkbox" id="pjLgpd" required><span>Autorizo o contato da QualiBlocos sobre esta proposta, conforme a <a href="#privacidade">Política de Privacidade</a>.</span></label>
+        </div>
+        <div class="err" id="pjErr" role="alert">Preencha os campos obrigatórios desta etapa.</div>
+        <div class="wnav">
+          <button class="btn btn-o btn-s" type="button" id="pjBack">Voltar</button>
+          <button class="btn btn-n btn-s" type="button" id="pjNext">Continuar<svg class="ic arr"><use href="#i-arr"/></svg></button>
+          <a class="btn btn-y btn-s" id="pjSend" href="https://wa.me/5583996194051" style="display:none"><svg class="ic"><use href="#i-wa"/></svg>Enviar pedido de proposta</a>
+        </div>
+      </form>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ QUALIDADE ============ -->
+<div class="route" data-route="qualidade" data-title="Qualidade · QualiBlocos">
+  <section class="ph masonry"><div class="wrap">
+    <nav class="crumb" aria-label="Você está em"><a href="#inicio">Início</a><span aria-hidden="true">/</span><span>Qualidade</span></nav>
+    <h1>Qualidade que começa na fabricação.</h1>
+    <p class="lead">Medida certa, produto indicado para cada parede e orientação de quem fabrica.</p>
+  </div></section>
+  <section class="sec" style="padding-top:56px"><div class="wrap">
+    <div class="qual" style="grid-template-columns:minmax(0,1fr);max-width:760px">
+      
+      <div>
+        <span class="kick">Compromisso</span>
+        <h2 style="margin:14px 0 6px">O que você pode conferir antes de comprar</h2>
+        <ul class="qlist">
+          <li class="rv"><svg class="ic"><use href="#i-ruler"/></svg><div><b>Medidas publicadas</b><span>Cada produto mostra largura, altura e comprimento, com desenho técnico e modelo 3D.</span></div></li>
+          <li class="rv"><svg class="ic"><use href="#i-block"/></svg><div><b>O produto certo para cada parede</b><span>Indicação de uso, cuidados e peças que combinam, para não comprar o bloco errado.</span></div></li>
+          <li class="rv"><svg class="ic"><use href="#i-wa"/></svg><div><b>Orientação de quem fabrica</b><span>Dúvida técnica? A conversa é direto com a fábrica, antes de fechar o pedido.</span></div></li>
+          <li class="rv todo"><svg class="ic"><use href="#i-info"/></svg><div><b>Controles de produção <span class="val">validar</span></b><span>Espaço reservado para os controles que a QualiBlocos confirmar. Nada sobre ensaios ou certificações é publicado sem comprovação.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+  <div data-band></div>
+</div>
+
+<!-- ============ ORÇAMENTO ============ -->
+<div class="route" data-route="orcamento" data-title="Solicitar orçamento · QualiBlocos">
+  <section class="ph masonry"><div class="wrap">
+    <nav class="crumb" aria-label="Você está em"><a href="#inicio">Início</a><span aria-hidden="true">/</span><span>Orçamento</span></nav>
+    <h1>Solicitar orçamento</h1>
+    <p class="lead">Escolha os produtos, informe as quantidades e envie para a fábrica. Compra em volume para empresa? <a href="#para-empresas">Peça uma proposta comercial</a>.</p>
+  </div></section>
+  <section class="sec" style="padding-top:48px"><div class="wrap">
+    <div class="ord">
+      <div>
+        <h2 style="font-size:1.35rem;margin-bottom:6px">1. Escolha o produto e a quantidade</h2>
+        <p style="color:var(--ink-2);margin-bottom:16px">Não sabe quanto? <a href="#calculadora">Use a calculadora</a> e o resultado vem para cá.</p>
+        <div class="qpick" id="qpick"></div>
+      </div>
+      <form class="panel" id="ordForm" novalidate>
+        <h3>Seu orçamento</h3>
+        <p class="sub" id="ordCount">Nenhum item ainda.</p>
+        <div class="empty" id="ordEmpty">Adicione produtos ao lado ou pela calculadora. O pedido fica salvo neste aparelho.</div>
+        <ul class="items" id="ordItems"></ul>
+        <div id="ordData">
+          <p class="lbl" style="margin:8px 0 10px">2. Seus dados e local da obra</p>
+          <div class="fld"><label for="oNome">Nome</label><input id="oNome" required autocomplete="name"></div>
+          <div class="row2"><div class="fld"><label for="oTel">WhatsApp</label><input id="oTel" required inputmode="tel" autocomplete="tel" placeholder="(83) 9 0000-0000"></div><div class="fld"><label for="oCep">CEP da obra</label><input id="oCep" required inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"></div></div>
+          <div class="row2"><div class="fld"><label for="oCid">Cidade / bairro</label><input id="oCid" required autocomplete="address-level2"></div><div class="fld"><label for="oEnt">Entrega</label><select id="oEnt"><option>Entregar na obra</option><option>Vou retirar na fábrica</option></select></div></div>
+          <div class="fld"><label for="oObs">Observações (opcional)</label><textarea id="oObs" style="min-height:80px"></textarea></div>
+          <label class="cbx"><input type="checkbox" id="oLgpd" required><span>Autorizo o contato da QualiBlocos sobre este orçamento, conforme a <a href="#privacidade">Política de Privacidade</a>.</span></label>
+          <div class="err" id="ordErr" role="alert">Adicione pelo menos um produto e preencha nome, WhatsApp, CEP, cidade e a autorização.</div>
+          <a class="btn btn-y" id="ordSend" href="https://wa.me/5583996194051" style="width:100%;margin-top:8px"><svg class="ic"><use href="#i-wa"/></svg>Enviar pedido pelo WhatsApp</a>
+          <p class="sub" style="margin:10px 0 0;font-size:.85rem">O WhatsApp abre com o pedido pronto; é só tocar em enviar. Preço, frete e prazo são confirmados pela equipe comercial.</p>
+          <button type="button" class="lnk" id="ordClear" style="background:none;border:0;color:var(--ink-3);font:inherit;font-size:.88rem;cursor:pointer;padding:0">Limpar orçamento</button>
+        </div>
+      </form>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ CONTATO ============ -->
+<div class="route" data-route="contato" data-title="Onde estamos · Santa Rita – PB · QualiBlocos">
+  <section class="ph masonry"><div class="wrap">
+    <nav class="crumb" aria-label="Você está em"><a href="#inicio">Início</a><span aria-hidden="true">/</span><span>Contato</span></nav>
+    <h1>Onde estamos</h1>
+    <p class="lead">Fábrica em Santa Rita, na Grande João Pessoa. Pedido e dúvida técnica vão direto para quem fabrica.</p>
+  </div></section>
+  <section class="sec" style="padding-top:48px"><div class="wrap">
+    <div class="duo">
+      <div class="panel">
+        <ul class="qlist" style="margin:0">
+          <li style="border-top:0"><svg class="ic"><use href="#i-wa"/></svg><div><b>WhatsApp</b><a href="https://wa.me/5583996194051">(83) 99619-4051</a></div></li>
+          <li><svg class="ic"><use href="#i-doc"/></svg><div><b>E-mail</b><a href="mailto:qualiblocos26@gmail.com">qualiblocos26@gmail.com</a></div></li>
+          <li><svg class="ic"><use href="#i-info"/></svg><div><b>Atendimento</b><span data-info="horario">Dias e horário <span class="val">validar</span></span></div></li>
+        </ul>
+      </div>
+      <div class="panel" style="display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:var(--paper)">
+        <svg class="ic" style="width:32px;height:32px;color:var(--blue)"><use href="#i-pin"/></svg>
+        <h2 style="font-size:1.5rem">Rua RO PB-004, Galpão 01</h2>
+        <p style="color:var(--ink-2)">s/n, Quadra 0, Lote Gleba 02 · Centro<br>Santa Rita – PB · CEP 58300-970<br>Perto da rodovia, com acesso para caminhões.</p>
+        <a class="btn btn-n" data-maps href="#"><svg class="ic"><use href="#i-pin"/></svg>Abrir rota no Google Maps</a>
+        <a class="lnk" href="#orcamento">Ou monte seu orçamento<svg class="ic"><use href="#i-arr"/></svg></a>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ PRIVACIDADE ============ -->
+<div class="route" data-route="privacidade" data-title="Política de Privacidade · QualiBlocos">
+  <section class="ph masonry"><div class="wrap">
+    <nav class="crumb" aria-label="Você está em"><a href="#inicio">Início</a><span aria-hidden="true">/</span><span>Privacidade</span></nav>
+    <h1>Política de Privacidade</h1>
+  </div></section>
+  <section class="sec" style="padding-top:48px"><div class="wrap prose">
+    <p><b>Controlador dos dados:</b> Qualiblocos Artefatos de Concreto Ltda, CNPJ 68.977.798/0001-60, Rua RO PB-004, s/n, Galpão 01, Centro, Santa Rita – PB, CEP 58300-970. Contato: qualiblocos26@gmail.com.</p>
+    <h2>Quais dados</h2><p>Nome, WhatsApp, e-mail, CEP, cidade, dados da empresa e os itens do pedido que você digita nos formulários.</p>
+    <h2>Como são enviados</h2><p>Os formulários não guardam os dados num servidor: eles montam uma mensagem que você envia pelo WhatsApp para a QualiBlocos. O carrinho de orçamento fica salvo apenas no seu navegador (armazenamento local) e pode ser apagado em “Limpar orçamento”.</p>
+    <h2>Serviços de terceiros</h2><p>As fontes do site são carregadas do Google Fonts. O envio dos pedidos usa o WhatsApp. O site final informará aqui a hospedagem e qualquer ferramenta de estatística, se houver <span class="val">validar</span>.</p>
+    <h2>Seus direitos</h2><p>Você pode pedir correção ou exclusão dos seus dados pelo e-mail qualiblocos26@gmail.com, conforme a Lei 13.709/2018 (LGPD).</p>
+  </div></section>
+</div>
+
+<div class="route" data-route="404" data-title="Página não encontrada · QualiBlocos">
+  <section class="ph masonry" style="border:0;padding:96px 0"><div class="wrap">
+    <h1>Essa medida não confere.</h1>
+    <p class="lead" style="margin:14px 0 26px">A página que você procurou não existe ou mudou de endereço.</p>
+    <div class="ctas"><a class="btn btn-n" href="#inicio">Voltar ao início</a><a class="btn btn-o" href="#produtos">Ver produtos</a></div>
+  </div></section>
+</div>
+
+</main>
+
+<template id="tplBand">
+  <section class="band"><div class="wrap">
+    <h2>Precisa de blocos? Fale direto com a fábrica.</h2>
+    <div class="ctas" style="align-items:center"><a class="btn btn-n" href="#orcamento"><svg class="ic"><use href="#i-doc"/></svg>Solicitar orçamento</a><a class="lnk" href="https://wa.me/5583996194051?text=Ol%C3%A1%2C%20QualiBlocos!" style="color:var(--ink)">ou chame no WhatsApp<svg class="ic"><use href="#i-arr"/></svg></a></div>
+  </div></section>
+</template>
+
+<footer class="ft">
+  <div class="wrap">
+    <div>
+      <img src="img/lockup-h-neg.png" alt="QualiBlocos" width="192" height="40">
+      <p class="sig">Qualidade que constrói confiança.</p>
+      <p>Blocos e estruturas de qualidade.<br>Artefatos de cimento · fabricação própria.</p>
+    </div>
+    <div><h4>Catálogo</h4><ul><li><a href="#bloco-estrutural">Bloco estrutural</a></li><li><a href="#bloco-de-vedacao">Bloco de vedação</a></li><li><a href="#canaletas">Canaletas</a></li><li><a href="#cobogos">Cobogós</a></li><li><a href="#calculadora">Calculadora</a></li></ul></div>
+    <div><h4>Empresa</h4><ul><li><a href="#para-empresas">Para empresas</a></li><li><a href="#qualidade">Qualidade</a></li><li><a href="https://www.instagram.com/qualiblocos_/" rel="noopener">Instagram @qualiblocos_</a></li><li><a href="#privacidade">Política de Privacidade</a></li></ul></div>
+    <div><h4>Contato</h4><ul><li><a href="https://wa.me/5583996194051">WhatsApp (83) 99619-4051</a></li><li><span>qualiblocos26@gmail.com</span></li><li><a href="#contato">Rua RO PB-004, Galpão 01<br>Santa Rita – PB</a></li><li><a href="#orcamento">Solicitar orçamento</a></li></ul></div>
+  </div>
+  <div class="legal"><div class="wrap"><span>© 2026 Qualiblocos Artefatos de Concreto Ltda · CNPJ 68.977.798/0001-60</span></div></div>
+</footer>
+
+<nav class="tabbar" aria-label="Atalhos">
+  <a href="#inicio"><svg class="ic"><use href="#i-home"/></svg>Início</a>
+  <a href="#produtos"><svg class="ic"><use href="#i-block"/></svg>Produtos</a>
+  <a href="#calculadora"><svg class="ic"><use href="#i-calc"/></svg>Calcular</a>
+  <a href="#orcamento"><svg class="ic"><use href="#i-doc"/></svg>Orçamento<span class="n" data-cartn></span></a>
+  <a class="wa" href="https://wa.me/5583996194051?text=Ol%C3%A1%2C%20QualiBlocos!"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a>
+</nav>
+
+<div class="cbar" id="cbar" aria-hidden="true"><div><b id="cbN">0</b> blocos<span id="cbC"></span></div><button class="btn btn-y btn-s" type="button" id="cbAdd">Adicionar ao orçamento</button></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastTxt"></span><a href="#orcamento">Ver orçamento</a></div>
+
+<script src="js/three.min.js"></script>
+<script src="js/qb3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
