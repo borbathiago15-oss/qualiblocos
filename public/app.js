@@ -7,12 +7,24 @@
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var wa = function (msg) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); };
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var GL = window.QB3D && QB3D.supportsGL();
+  var GL = (function () { try { var c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); } catch (e) { return false; } })();
+  var glLoading = null;
+  function loadGL(cb) {
+    if (window.QB3D) return cb();
+    if (!glLoading) glLoading = new Promise(function (ok, ko) {
+      var s1 = document.createElement('script'); s1.src = 'js/three.min.js';
+      s1.onload = function () { var s2 = document.createElement('script'); s2.src = 'js/qb3d.js'; s2.onload = ok; s2.onerror = ko; document.head.appendChild(s2); };
+      s1.onerror = ko; document.head.appendChild(s1);
+    });
+    glLoading.then(cb, function () { GL = false; });
+  }
   var V = '<span class="val">validar</span>';
   // ---------------- dados da empresa: preencher só com o que a QualiBlocos confirmar
   var INFO = {
     endereco: 'Rua RO PB-004, s/n, Quadra 0, Lote Gleba 02, Galpão 01, Centro, Santa Rita - PB, 58300-970',
-    horario: '',        // ex.: 'Seg. a sex., 7h às 17h · sáb., 7h às 11h'
+    horario: '',
+    resposta: '',       // ex.: 'Em dia útil, normalmente no mesmo dia.'
+    pagamento: '',      // ex.: 'Pix, cartão e boleto para empresas.'        // ex.: 'Seg. a sex., 7h às 17h · sáb., 7h às 11h'
     cidades: [],        // cidades com entrega confirmada, ex.: ['Santa Rita', 'João Pessoa', 'Bayeux']
     depoimentos: []     // { nome, obra, texto } — só com autorização do cliente
   };
@@ -113,6 +125,7 @@
           '<div class="pid"><span class="kick">' + p.fam + '</span></div>' +
           '<h1 style="font-size:clamp(2.2rem,4vw,3.2rem)">' + p.name + '</h1>' +
           '<p class="lead" style="margin-top:14px">' + p.what + '</p>' + dims +
+          (k === 'est14' || k === 'ved09' ? '<p class="m2">' + ic('ruler') + '<span><b>≈ 12,5 blocos por m²</b> de parede, com 1 cm de massa. Some 5% de sobra para quebra.</span></p>' : isCan ? '<p class="m2">' + ic('ruler') + '<span><b>≈ 3,2 canaletas por metro</b> de verga ou cinta (peça de 30 cm + 1 cm de massa).</span></p>' : '') +
           '<div class="blk"><h2>Aplicações</h2><ul class="uses">' + p.uses.map(function (u) { return '<li>' + u + '</li>'; }).join('') + '</ul></div>' +
           '<div class="blk"><h2>Detalhes construtivos</h2><ul class="uses">' + p.build.map(function (u) { return '<li>' + u + '</li>'; }).join('') + '</ul>' +
           '<div class="warn">' + ic('info') + '<span>' + p.warn + '</span></div></div>' +
@@ -127,6 +140,7 @@
   });
   function ensureViewer(route) {
     if (!GL) return;
+    if (!window.QB3D) return loadGL(function () { if (location.hash.slice(1) === route) ensureViewer(route); });
     var box = $('.route[data-route="' + route + '"] .vbox');
     if (!box || viewers[route]) { if (viewers[route]) viewers[route].v.setVisible(true); return; }
     var key = box.dataset.vbox;
@@ -159,7 +173,7 @@
   var KEY = 'qb_orcamento_v2', cart = [];
   try { cart = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { cart = []; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} }
-  function itemName(k) { var p = PROD[k]; return k === 'cob' ? 'Cobogó (modelo a definir)' : (k === 'can09' ? 'Canaleta 09 × 19 × 30 cm' : k === 'can14' ? 'Canaleta 14 × 19 × 30 cm' : p.name + ' ' + dimTxt(p)); }
+  function itemName(k) { var p = PROD[k]; return k === 'cob' ? 'Cobogó' : (k === 'can09' ? 'Canaleta 09 × 19 × 30 cm' : k === 'can14' ? 'Canaleta 14 × 19 × 30 cm' : p.name + ' ' + dimTxt(p)); }
   function addCart(k, q, det) {
     q = Math.max(1, Math.round(q || 1));
     var same = cart.filter(function (it) { return it.k === k && it.det === (det || ''); })[0];
@@ -205,13 +219,14 @@
     var p = PROD[k];
     return '<div class="qrow">' + ((p.img = p.img || p.photo) ? '<img src="' + p.img + '" alt="">' : '<span class="qni" aria-hidden="true"></span>') + '<div><b>' + (k === 'cob' ? 'Cobogó' : k.indexOf('can') === 0 ? 'Canaleta' : p.name) + '</b><span>' + (k === 'cob' ? 'modelo a definir' : dimTxt(p)) + '</span></div>' +
       '<label class="sr" for="qq-' + k + '">Quantidade</label><input id="qq-' + k + '" type="number" inputmode="numeric" min="1" step="1" placeholder="Qtd.">' +
-      '<button class="btn btn-n btn-s" type="button" data-addq="' + k + '">Adicionar</button></div>';
+      '<button class="btn btn-n btn-s" type="button" data-addq="' + k + '">Adicionar</button>' +
+      (k === 'cob' ? '<div class="qmod"><label for="qm-cob">Modelo ou referência (opcional)</label><input id="qm-cob" placeholder="Ex.: flor de 4 pétalas, ou &quot;mando foto no WhatsApp&quot;"></div>' : '') + '</div>';
   }).join('');
   $$('[data-addq]').forEach(function (b) {
     b.addEventListener('click', function () {
       var k = b.dataset.addq, inp = $('#qq-' + k), q = Math.round(+inp.value);
       if (!(q > 0)) { inp.setAttribute('aria-invalid', 'true'); inp.focus(); return; }
-      inp.removeAttribute('aria-invalid'); inp.value = ''; addCart(k, q, 'quantidade informada');
+      inp.removeAttribute('aria-invalid'); inp.value = ''; var m = k === 'cob' && $('#qm-cob').value.trim(); addCart(k, q, m ? 'modelo: ' + m : 'quantidade informada'); if (m) $('#qm-cob').value = '';
     });
   });
   function fmtCep(el) { el.addEventListener('input', function () { var d = el.value.replace(/\D/g, '').slice(0, 8); el.value = d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d; }); }
@@ -220,7 +235,7 @@
   function buildOrd() {
     var L = ['*Pedido de orçamento · site QualiBlocos*', ''];
     cart.forEach(function (it, i) { L.push((i + 1) + '. ' + itemName(it.k) + ' — *' + it.q.toLocaleString('pt-BR') + ' un*' + (it.det ? ' (' + it.det + ')' : '')); });
-    L.push('', '*Nome:* ' + $('#oNome').value, '*WhatsApp:* ' + $('#oTel').value, '*Obra:* ' + $('#oCid').value + ' · CEP ' + $('#oCep').value, '*Entrega:* ' + $('#oEnt').value);
+    L.push('', '*Nome:* ' + $('#oNome').value, '*WhatsApp:* ' + $('#oTel').value, '*Obra:* ' + $('#oCid').value + ' · CEP ' + $('#oCep').value, '*Entrega:* ' + $('#oEnt').value, '*Para quando:* ' + $('#oPrazo').value, '*Pagamento preferido:* ' + $('#oPag').value);
     if ($('#oObs').value) L.push('*Obs.:* ' + $('#oObs').value);
     $('#ordSend').href = wa(L.join('\n'));
   }
@@ -229,7 +244,7 @@
   function ordValid() { return cart.length && $('#oNome').value.trim() && $('#oTel').value.replace(/\D/g, '').length >= 10 && cepOk($('#oCep').value) && $('#oCid').value.trim() && $('#oLgpd').checked; }
   $('#ordSend').addEventListener('click', function (e) {
     if (!ordValid()) { e.preventDefault(); $('#ordErr').classList.add('on'); $('#oCep').setAttribute('aria-invalid', cepOk($('#oCep').value) ? 'false' : 'true'); return; }
-    buildOrd();
+    buildOrd(); $('#ordOk').hidden = false;
   });
   $('#ordClear').addEventListener('click', function () { cart = []; save(); renderCart(); });
 
@@ -269,12 +284,21 @@
   ['#qL', '#qH', '#qP', '#qJ'].forEach(function (s) { $(s).addEventListener('input', function () { runCalc(false); }); });
   $$('[data-mode]').forEach(function (b) { b.addEventListener('click', function () {
     calc.mode = b.dataset.mode; $$('[data-mode]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-    $('#viz').classList.toggle('quick', calc.mode === 'rapido'); $('#mRapido').hidden = calc.mode !== 'rapido'; $('#mDet').hidden = calc.mode === 'rapido'; runCalc(true);
+    var q = calc.mode !== 'det', muro = calc.mode === 'muro';
+    $('#viz').classList.toggle('quick', q); $('#mRapido').hidden = !q; $('#mDet').hidden = q;
+    $('#qPJ').hidden = muro;
+    $('#qTit').textContent = muro ? '2. Seu muro' : '2. Suas paredes';
+    $('#qLlab').textContent = muro ? 'Comprimento do muro (m)' : 'Comprimento somado (m)';
+    $('#qLhint').textContent = muro ? 'Some todos os lados do muro.' : 'Some as paredes da planta. Ex.: 4 + 3 + 4 + 3 = 14 m.';
+    $('#qHhint').textContent = muro ? 'Altura do muro acima da fundação.' : 'Pé-direito comum: 2,80 m.';
+    if (muro && +$('#qH').value > 2.6) $('#qH').value = 2;
+    $('#cinta').parentNode.lastElementChild.textContent = muro ? 'Incluir canaletas para a cinta no topo do muro' : 'Incluir canaletas para a cinta no topo das paredes';
+    runCalc(true);
   }); });
   // conta rápida: as paredes somadas viram uma parede só, com portas e janelas no tamanho padrão
   function quickWall() {
     var L = Math.min(500, Math.max(0, +$('#qL').value || 0)), H = Math.min(6, Math.max(0, +$('#qH').value || 0));
-    var np = Math.min(40, Math.max(0, Math.round(+$('#qP').value || 0))), nj = Math.min(40, Math.max(0, Math.round(+$('#qJ').value || 0))), ops = [];
+    var muro = calc.mode === 'muro', np = muro ? 0 : Math.min(40, Math.max(0, Math.round(+$('#qP').value || 0))), nj = muro ? 0 : Math.min(40, Math.max(0, Math.round(+$('#qJ').value || 0))), ops = [];
     for (var i = 0; i < np; i++) ops.push({ t: 'porta', w: 0.8, h: 2.1 });
     for (var k = 0; k < nj; k++) ops.push({ t: 'janela', w: 1.2, h: 1.0 });
     while (ops.length && ops.length * 1.0 > L) ops.pop();
@@ -310,7 +334,7 @@
   var lastCalc = null;
   function runCalc(anim) {
     var P = CB[calc.b], j = +$('#junta').value, perda = +$('#perda').value, tot = 0, area = 0, len = 0, cur = null;
-    var quick = calc.mode === 'rapido', walls = quick ? [quickWall()] : calc.walls, ci = quick ? 0 : calc.cur;
+    var quick = calc.mode !== 'det', walls = quick ? [quickWall()] : calc.walls, ci = quick ? 0 : calc.cur;
     walls.forEach(function (w, i) { var c = countWall(w, P, j); tot += c.n; area += c.net; len += w.L; if (i === ci) cur = c; });
     var blocos = Math.ceil(tot * (1 + perda));
     var CAN = 30 + j; // comprimento da canaleta (catálogo, validar) + junta
@@ -318,10 +342,10 @@
     $('#rBlk').textContent = blocos.toLocaleString('pt-BR');
     $('#rCan').textContent = can ? can.toLocaleString('pt-BR') : '—';
     $('#rArea').textContent = area.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' m²';
-    $('#vizTitle').textContent = (quick ? 'Paredes somadas' : 'Parede ' + (calc.cur + 1)) + ' · ' + cur.rows + ' fileiras';
+    $('#vizTitle').textContent = (calc.mode === 'muro' ? 'Muro' : quick ? 'Paredes somadas' : 'Parede ' + (calc.cur + 1)) + ' · ' + cur.rows + ' fileiras';
     $('#cbN').textContent = blocos.toLocaleString('pt-BR'); $('#cbC').textContent = can ? ' · ' + can.toLocaleString('pt-BR') + ' canaletas' : '';
     $('#vizMod').textContent = 'módulo ' + (P.L + j).toLocaleString('pt-BR') + ' × ' + (P.A + j).toLocaleString('pt-BR') + ' cm';
-    $('#params').innerHTML = '<span>Bloco: ' + dimTxt(P) + '</span><span>Massa: ' + (j * 10) + ' mm</span><span>Sobra: ' + Math.round(perda * 100) + '%</span><span>Canaleta: 30 cm</span><span>Sem sobra: ' + tot.toLocaleString('pt-BR') + ' blocos</span>';
+    $('#params').innerHTML = '<span>Bloco: ' + dimTxt(P) + '</span><span>Massa: ' + (j * 10) + ' mm</span><span>≈ ' + (10000 / ((P.L + j) * (P.A + j))).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' blocos/m²</span><span>Sobra: ' + Math.round(perda * 100) + '%</span><span>Canaleta: 30 cm</span><span>Sem sobra: ' + tot.toLocaleString('pt-BR') + ' blocos</span>';
     drawWall(cur, anim && !reduce);
     lastCalc = { blocos: blocos, can: can, area: area, walls: quick ? 0 : walls.length, perda: perda };
   }
@@ -405,7 +429,7 @@
   $('#pjForm').addEventListener('input', function () { if (pjStep === 2) pjRev(); });
   $('#pjForm').addEventListener('change', function () { if (pjStep === 2) pjRev(); });
   $('#pjCep').addEventListener('input', function () { var u = cepUF(this.value); if (u && u !== 'xx' && !$('#pjUf').value) $('#pjUf').value = u.toUpperCase(); });
-  $('#pjSend').addEventListener('click', function (e) { if (!pjValid(2)) { e.preventDefault(); $('#pjErr').textContent = 'Preencha CEP, cidade e UF e marque a autorização.'; $('#pjErr').classList.add('on'); return; } this.href = wa(pjMsg()); });
+  $('#pjSend').addEventListener('click', function (e) { if (!pjValid(2)) { e.preventDefault(); $('#pjErr').textContent = 'Preencha CEP, cidade e UF e marque a autorização.'; $('#pjErr').classList.add('on'); return; } this.href = wa(pjMsg()); $('#pjOk').hidden = false; });
   $('#pjForm').addEventListener('submit', function (e) { e.preventDefault(); });
   pjGo(0);
 

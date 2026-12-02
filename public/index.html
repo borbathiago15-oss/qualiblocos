@@ -168,6 +168,23 @@
     </div>
   </section>
 
+  <section class="sec paper" id="h-faq">
+    <div class="wrap faqw">
+      <h2 class="rv">Perguntas de balcão</h2>
+      <div class="faq rv">
+        <details><summary>Quantos blocos vão por metro quadrado?</summary><p>Com bloco de 39 × 19 cm e 1 cm de massa, cerca de <b>12,5 blocos por m²</b> de parede. Some 5% de sobra para quebra. Para a conta exata, descontando portas e janelas, use a <a href="#calculadora">calculadora</a>.</p></details>
+        <details><summary>Bloco estrutural ou de vedação?</summary><p>Se a parede segura laje ou telhado (alvenaria estrutural), é o <a href="#bloco-estrutural">estrutural de 14</a>. Se a casa tem pilares e vigas de concreto e a parede só fecha, é o <a href="#bloco-de-vedacao">de vedação de 09</a>. Na dúvida, mande a foto do projeto pelo WhatsApp.</p></details>
+        <details><summary>Qual canaleta eu compro?</summary><p>A da mesma largura do bloco: canaleta 14 com o estrutural, canaleta 09 com o de vedação. Cada canaleta tem 30 cm; são cerca de 3,2 por metro de cinta ou verga.</p></details>
+        <details><summary>Por que o site não mostra preço?</summary><p>O preço depende da quantidade, do produto e do frete até a sua obra. Monte o <a href="#orcamento">orçamento</a> e a fábrica responde com o valor fechado.</p></details>
+        <details><summary>Vocês entregam na minha cidade?</summary><p>Digite o CEP da obra em <a href="#h-onde">Onde estamos</a>. A equipe comercial confirma frete e prazo para o seu endereço.</p></details>
+        <details><summary>Posso retirar na fábrica?</summary><p>Escolha "Vou retirar na fábrica" no orçamento. A equipe confirma o dia e o horário do carregamento. Endereço: Rua RO PB-004, Galpão 01, Santa Rita – PB.</p></details>
+        <details data-if="horario"><summary>Qual o horário de atendimento?</summary><p data-info="horario"></p></details>
+        <details data-if="resposta"><summary>Em quanto tempo vocês respondem?</summary><p data-info="resposta"></p></details>
+        <details data-if="pagamento"><summary>Quais as formas de pagamento?</summary><p data-info="pagamento"></p></details>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="h-onde">
     <div class="wrap">
       <div class="sec-h rv">
@@ -233,14 +250,14 @@
       <form class="panel" id="calcForm" novalidate>
         <p class="lbl" style="margin-bottom:8px">1. Qual bloco?</p>
         <div class="bpick" id="bpick" role="group" aria-label="Tipo de bloco"></div>
-        <div class="mode" role="group" aria-label="Forma de calcular"><button type="button" data-mode="rapido" aria-pressed="true">Conta rápida</button><button type="button" data-mode="det" aria-pressed="false">Parede por parede</button></div>
+        <div class="mode" role="group" aria-label="Forma de calcular"><button type="button" data-mode="rapido" aria-pressed="true">Conta rápida</button><button type="button" data-mode="muro" aria-pressed="false">Muro</button><button type="button" data-mode="det" aria-pressed="false">Por parede</button></div>
         <div id="mRapido">
-          <p class="lbl" style="margin-bottom:8px">2. Suas paredes</p>
+          <p class="lbl" style="margin-bottom:8px" id="qTit">2. Suas paredes</p>
           <div class="row2">
-            <div class="fld"><label for="qL">Comprimento somado (m)</label><input id="qL" type="number" inputmode="decimal" min="0.4" max="500" step="0.1" value="20"><span class="hint">Some as paredes da planta. Ex.: 4 + 3 + 4 + 3 = 14 m.</span></div>
-            <div class="fld"><label for="qH">Altura (m)</label><input id="qH" type="number" inputmode="decimal" min="0.2" max="6" step="0.01" value="2.8"><span class="hint">Pé-direito comum: 2,80 m.</span></div>
+            <div class="fld"><label for="qL" id="qLlab">Comprimento somado (m)</label><input id="qL" type="number" inputmode="decimal" min="0.4" max="500" step="0.1" value="20"><span class="hint" id="qLhint">Some as paredes da planta. Ex.: 4 + 3 + 4 + 3 = 14 m.</span></div>
+            <div class="fld"><label for="qH">Altura (m)</label><input id="qH" type="number" inputmode="decimal" min="0.2" max="6" step="0.01" value="2.8"><span class="hint" id="qHhint">Pé-direito comum: 2,80 m.</span></div>
           </div>
-          <div class="row2">
+          <div class="row2" id="qPJ">
             <div class="fld"><label for="qP">Portas</label><input id="qP" type="number" inputmode="numeric" min="0" max="40" step="1" value="2"><span class="hint">Considera 0,80 × 2,10 m.</span></div>
             <div class="fld"><label for="qJ">Janelas</label><input id="qJ" type="number" inputmode="numeric" min="0" max="40" step="1" value="2"><span class="hint">Considera 1,20 × 1,00 m.</span></div>
           </div>
@@ -315,6 +332,7 @@
         <div class="wnav">
           <button class="btn btn-o btn-s" type="button" id="pjBack">Voltar</button>
           <button class="btn btn-n btn-s" type="button" id="pjNext">Continuar<svg class="ic arr"><use href="#i-arr"/></svg></button>
+          <div class="okbox" id="pjOk" hidden role="status" style="flex-basis:100%"><b>Pedido de proposta montado no WhatsApp.</b><span>Toque em <b>enviar</b> lá. A proposta comercial volta pelo mesmo WhatsApp.</span></div>
           <a class="btn btn-y btn-s" id="pjSend" href="https://wa.me/5583996194051" style="display:none"><svg class="ic"><use href="#i-wa"/></svg>Enviar pedido de proposta</a>
         </div>
       </form>
@@ -371,10 +389,12 @@
           <div class="fld"><label for="oNome">Nome</label><input id="oNome" required autocomplete="name"></div>
           <div class="row2"><div class="fld"><label for="oTel">WhatsApp</label><input id="oTel" required inputmode="tel" autocomplete="tel" placeholder="(83) 9 0000-0000"></div><div class="fld"><label for="oCep">CEP da obra</label><input id="oCep" required inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"></div></div>
           <div class="row2"><div class="fld"><label for="oCid">Cidade / bairro</label><input id="oCid" required autocomplete="address-level2"></div><div class="fld"><label for="oEnt">Entrega</label><select id="oEnt"><option>Entregar na obra</option><option>Vou retirar na fábrica</option></select></div></div>
+          <div class="row2"><div class="fld"><label for="oPrazo">Para quando precisa?</label><select id="oPrazo"><option>Esta semana</option><option selected>Em até 15 dias</option><option>Em até 30 dias</option><option>Mais de 30 dias</option><option>Só cotando por enquanto</option></select></div><div class="fld"><label for="oPag">Pagamento preferido</label><select id="oPag"><option>A combinar</option><option>Pix</option><option>Cartão</option><option>Boleto (empresa)</option></select></div></div>
           <div class="fld"><label for="oObs">Observações (opcional)</label><textarea id="oObs" style="min-height:80px"></textarea></div>
           <label class="cbx"><input type="checkbox" id="oLgpd" required><span>Autorizo o contato da QualiBlocos sobre este orçamento, conforme a <a href="#privacidade">Política de Privacidade</a>.</span></label>
           <div class="err" id="ordErr" role="alert">Adicione pelo menos um produto e preencha nome, WhatsApp, CEP, cidade e a autorização.</div>
           <a class="btn btn-y" id="ordSend" href="https://wa.me/5583996194051" style="width:100%;margin-top:8px"><svg class="ic"><use href="#i-wa"/></svg>Enviar pedido pelo WhatsApp</a>
+          <div class="okbox" id="ordOk" hidden role="status"><b>Pedido montado no WhatsApp.</b><span>Confira e toque em <b>enviar</b> lá. A resposta com preço, frete e prazo vem pelo mesmo WhatsApp.</span><span data-if="horario">Atendimento: <span data-info="horario"></span>.</span></div>
           <p class="sub" style="margin:10px 0 0;font-size:.85rem">O WhatsApp abre com o pedido pronto; é só tocar em enviar. Preço, frete e prazo são confirmados pela equipe comercial.</p>
           <button type="button" class="lnk" id="ordClear" style="background:none;border:0;color:var(--ink-3);font:inherit;font-size:.88rem;cursor:pointer;padding:0">Limpar orçamento</button>
         </div>
@@ -468,8 +488,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastTxt"></span><a href="#orcamento">Ver orçamento</a></div>
 
-<script src="js/three.min.js"></script>
-<script src="js/qb3d.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
