@@ -25,7 +25,9 @@
     horario: '',
     resposta: '',       // ex.: 'Em dia útil, normalmente no mesmo dia.'
     pagamento: '',      // ex.: 'Pix, cartão e boleto para empresas.'        // ex.: 'Seg. a sex., 7h às 17h · sáb., 7h às 11h'
-    cidades: [],        // cidades com entrega confirmada, ex.: ['Santa Rita', 'João Pessoa', 'Bayeux']
+    cidades: [],        // entrega confirmada pela fábrica, ex.: [{ nome: 'Santa Rita', prazo: '' }, { nome: 'João Pessoa', prazo: '' }]
+    frete: '',          // como o frete é calculado, ex.: 'Por carga e distância até a obra.'
+    carregamento: '',   // horário de carregamento para retirada, ex.: 'Seg. a sex., 7h às 16h'
     depoimentos: []     // { nome, obra, texto } — só com autorização do cliente
   };
   var MAPS = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(INFO.endereco);
@@ -72,6 +74,20 @@
       rel: ['ved09', 'est14', 'can14'] }
   };
   var ORDER = ['est14', 'ved09', 'can14', 'cob'];
+  // ficha técnica: só dados já validados no site (peso e resistência ficam fora até haver laudo)
+  var FICHA = {
+    est14: [['Medida', '<span data-fmed>14 × 19 × 39 cm</span> ' + V], ['Função', 'Alvenaria estrutural e paredes de carga: sustenta laje e telhado'], ['Onde usar', 'Casas e prédios em alvenaria estrutural'], ['Canaleta que combina', '<a href="#canaletas">Canaleta 14</a>'], ['Rendimento aproximado', '12,5 blocos por m² com junta de 1 cm. Some 5% de sobra para quebra.'], ['Atenção', 'Classe e resistência conforme o projeto do engenheiro.', 'att']],
+    ved09: [['Medida', '<span data-fmed>09 × 19 × 39 cm</span> ' + V], ['Função', 'Fechamento e divisórias em casas com pilares e vigas'], ['Onde usar', 'Paredes internas, fechamentos, muros e reformas'], ['Canaleta que combina', '<a href="#canaletas">Canaleta 09</a>'], ['Rendimento aproximado', '12,5 blocos por m² com junta de 1 cm. Some 5% de sobra para quebra.'], ['Atenção', 'Nunca em parede que sustenta laje.', 'att']],
+    can14: [['Medida', '<span data-fmed>09 ou 14 × 19 × 30 cm</span>'], ['Função', 'Vergas, contravergas e cintas de amarração'], ['Onde usar', 'Em cima de portas e janelas, embaixo de janelas e no topo das paredes'], ['Largura', 'Acompanha a do bloco: 14 com o estrutural, 09 com o de vedação'], ['Rendimento aproximado', '3,2 peças por metro de cinta ou verga']],
+    cob: [['Medida', 'Diversos modelos. Medidas no catálogo da fábrica'], ['Função', 'Ventilação e entrada de luz, com desenho na parede'], ['Onde usar', 'Muros, fachadas, áreas de serviço e divisórias'], ['Atenção', 'Não sustenta peso e não substitui o bloco em parede de carga.', 'att']]
+  };
+  var WAMSG = {
+    est14: 'Olá, quero orçamento do bloco estrutural 14 x 19 x 39 cm para minha obra.',
+    ved09: 'Olá, quero orçamento do bloco de vedação 09 x 19 x 39 cm para minha obra.',
+    can14: 'Olá, quero orçamento da canaleta 14 x 19 x 30 cm para minha obra.',
+    can09: 'Olá, quero orçamento da canaleta 09 x 19 x 30 cm para minha obra.',
+    cob: 'Olá, quero orçamento de cobogó de concreto para minha obra. Quais modelos vocês têm?'
+  };
   var BY_SLUG = {}; ORDER.forEach(function (k) { BY_SLUG[PROD[k].slug] = k; });
   function dimTxt(p) { return (p.W < 10 ? '0' : '') + p.W + ' × ' + p.A + ' × ' + p.L + ' cm'; }
 
@@ -96,6 +112,8 @@
     }).join('');
   });
   // depoimentos (só aparecem com dados reais e autorizados)
+  // cidades atendidas (só aparecem quando a fábrica confirmar)
+  $$('[data-cidades]').forEach(function (el) { el.innerHTML = INFO.cidades.map(function (c) { c = typeof c === 'string' ? { nome: c } : c; return '<li><b>' + esc(c.nome) + '</b>' + (c.prazo ? '<span>' + esc(c.prazo) + '</span>' : '') + '</li>'; }).join(''); });
   $$('[data-dep]').forEach(function (el) { el.innerHTML = INFO.depoimentos.map(function (d) { return '<blockquote><p>' + esc(d.texto) + '</p><footer><b>' + esc(d.nome) + '</b> · ' + esc(d.obra) + '</footer></blockquote>'; }).join(''); });
 
   // ---------------- band
@@ -108,8 +126,7 @@
   $$('[data-prod]').forEach(function (el) {
     var k = el.dataset.prod, p = PROD[k], isCan = k === 'can14', isCob = k === 'cob';
     var rel = p.rel.map(function (r) { var q = PROD[r]; return '<a class="relc" href="#' + q.slug + '">' + ((q.photo || q.img) ? '<img src="' + (q.photo || q.img) + '" alt="" loading="lazy">' : '') + '<div><b>' + q.name + '</b><span>' + (r === 'can14' ? '09 ou 14 × 19 × 30' : r === 'cob' ? 'Vários modelos' : dimTxt(q)) + '</span></div></a>'; }).join('');
-    var dims = isCob ? '<div class="dimtab" style="grid-template-columns:1fr"><div><b>Medidas</b><span style="font-size:1rem">Por modelo, conforme o catálogo da fábrica ' + V + '</span></div></div>'
-      : '<div class="dimtab" data-dimtab><div><b>Largura</b><span>' + (p.W < 10 ? '0' : '') + p.W + ' cm</span></div><div><b>Altura</b><span>' + p.A + ' cm</span></div><div><b>Comprimento</b><span>' + p.L + ' cm</span></div></div>';
+    var F = FICHA[k], dims = '<div class="ficha-t"><h2>Ficha técnica</h2><dl>' + F.map(function (r) { return '<div' + (r[2] ? ' class="' + r[2] + '"' : '') + '><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl><p class="fnote">Peso e resistência entram aqui quando houver dado validado pela fábrica ou laudo.</p></div>';
     el.innerHTML =
       '<section class="ph masonry"><div class="wrap"><nav class="crumb" aria-label="Você está em"><a href="#inicio">Início</a><span aria-hidden="true">/</span><a href="#produtos">Produtos</a><span aria-hidden="true">/</span><span>' + p.name + '</span></nav></div></section>' +
       '<section class="sec" style="padding-top:40px"><div class="wrap"><div class="pp">' +
@@ -125,12 +142,13 @@
           '<div class="pid"><span class="kick">' + p.fam + '</span></div>' +
           '<h1 style="font-size:clamp(2.2rem,4vw,3.2rem)">' + p.name + '</h1>' +
           '<p class="lead" style="margin-top:14px">' + p.what + '</p>' + dims +
-          (k === 'est14' || k === 'ved09' ? '<p class="m2">' + ic('ruler') + '<span><b>≈ 12,5 blocos por m²</b> de parede, com 1 cm de massa. Some 5% de sobra para quebra.</span></p>' : isCan ? '<p class="m2">' + ic('ruler') + '<span><b>≈ 3,2 canaletas por metro</b> de verga ou cinta (peça de 30 cm + 1 cm de massa).</span></p>' : '') +
+
           '<div class="blk"><h2>Aplicações</h2><ul class="uses">' + p.uses.map(function (u) { return '<li>' + u + '</li>'; }).join('') + '</ul></div>' +
           '<div class="blk"><h2>Detalhes construtivos</h2><ul class="uses">' + p.build.map(function (u) { return '<li>' + u + '</li>'; }).join('') + '</ul>' +
           '<div class="warn">' + ic('info') + '<span>' + p.warn + '</span></div></div>' +
-          '<div class="buy"><button class="btn btn-y" type="button" data-quick="' + (isCan ? 'can14' : k) + '" data-qbtn>' + ic('doc') + 'Adicionar ao orçamento</button>' +
-          '<a class="btn btn-o" href="' + wa('Olá, QualiBlocos! Quero um orçamento de ' + p.name.toLowerCase() + '.') + '">' + ic('wa') + 'WhatsApp</a></div>' +
+          '<div class="buy"><a class="btn btn-y" data-wabuy href="' + wa(WAMSG[k]) + '">' + ic('wa') + 'Pedir orçamento no WhatsApp</a>' +
+          '<button class="btn btn-o" type="button" data-quick="' + (isCan ? 'can14' : k) + '" data-qbtn>' + ic('doc') + 'Adicionar ao orçamento</button></div>' +
+          '<p class="buyhint">Comprando mais de um produto? Use <b>Adicionar ao orçamento</b> e envie tudo junto.</p>' +
           (k === 'est14' || k === 'ved09' ? '<p style="margin-top:14px"><a class="lnk" href="#calculadora" data-calcpick="' + k + '">Calcular quantos ' + p.name.toLowerCase().replace('bloco', 'blocos') + ' minha parede precisa' + ic('arr') + '</a></p>' : '') +
         '</div>' +
       '</div></div></section>' +
@@ -140,7 +158,7 @@
   });
   function ensureViewer(route) {
     if (!GL) return;
-    if (!window.QB3D) return loadGL(function () { if (location.hash.slice(1) === route) ensureViewer(route); });
+    if (!window.QB3D) return loadGL(function () { if (curRoute() === route) ensureViewer(route); });
     var box = $('.route[data-route="' + route + '"] .vbox');
     if (!box || viewers[route]) { if (viewers[route]) viewers[route].v.setVisible(true); return; }
     var key = box.dataset.vbox;
@@ -164,7 +182,8 @@
         o.v = new QB3D.Viewer(gl, k, { wheel: false }); o.key = k;
         o.box.querySelector('.poster').src = PROD[k].img;
         var q = $('[data-qbtn]', page); if (q) q.dataset.quick = k;
-        var t = $('[data-dimtab]', page); if (t) t.innerHTML = '<div><b>Largura</b><span>' + (k === 'can09' ? '09' : '14') + ' cm</span></div><div><b>Altura</b><span>19 cm</span></div><div><b>Comprimento</b><span>30 cm</span></div>';
+        var t = $('[data-fmed]', page); if (t) t.textContent = (k === 'can09' ? '09' : '14') + ' × 19 × 30 cm';
+        var wb = $('[data-wabuy]', page); if (wb) wb.href = wa(WAMSG[k]);
       });
     });
   }
@@ -203,7 +222,7 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-quick]'); if (!b) return;
     var k = b.dataset.quick; pendingFocus = k;
-    if (location.hash === '#orcamento') focusQty(); else location.hash = 'orcamento';
+    if (curRoute() === 'orcamento') focusQty(); else go('orcamento');
   });
 
   var pendingFocus = '';
@@ -348,6 +367,10 @@
     $('#params').innerHTML = '<span>Bloco: ' + dimTxt(P) + '</span><span>Massa: ' + (j * 10) + ' mm</span><span>≈ ' + (10000 / ((P.L + j) * (P.A + j))).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' blocos/m²</span><span>Sobra: ' + Math.round(perda * 100) + '%</span><span>Canaleta: 30 cm</span><span>Sem sobra: ' + tot.toLocaleString('pt-BR') + ' blocos</span>';
     drawWall(cur, anim && !reduce);
     lastCalc = { blocos: blocos, can: can, area: area, walls: quick ? 0 : walls.length, perda: perda };
+    var bn = calc.b === 'est14' ? 'blocos estruturais 14 x 19 x 39 cm' : 'blocos de vedação 09 x 19 x 39 cm';
+    var cn = (calc.b === 'est14' ? 'canaletas 14' : 'canaletas 09') + ' x 19 x 30 cm';
+    var wmsg = 'Olá, quero orçamento de ' + blocos.toLocaleString('pt-BR') + ' ' + bn + (can ? ' e ' + can.toLocaleString('pt-BR') + ' ' + cn : '') + ' para minha obra. (Calculadora do site: ' + area.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' m² de ' + (calc.mode === 'muro' ? 'muro' : 'parede') + ', sobra de ' + Math.round(perda * 100) + '%.)';
+    $('#calcWa').href = wa(wmsg); $('#cbWa').href = wa(wmsg);
   }
   function drawWall(c, anim) {
     var pad = 26, W = c.Lc, H = c.Hc, sc = Math.min(560 / Math.max(W, 1), 300 / Math.max(H, 1));
@@ -448,7 +471,7 @@
     if (!u) txt = 'O estado aparece aqui quando o CEP estiver completo.';
     else if (u === 'xx') txt = '<b>Fora do Nordeste</b> · entrega sob consulta. Envie para a fábrica avaliar.';
     else {
-      ok = INFO.cidades.some(function (c) { return norm(c) === norm(cid); });
+      ok = INFO.cidades.some(function (c) { return norm(c.nome || c) === norm(cid); });
       txt = '<b>' + NAMES[u] + '</b> · ' + (ok ? 'cidade atendida. Envie para confirmar frete e prazo.' : u === 'pb' ? 'mesmo estado da fábrica. Envie e a equipe confirma frete e prazo.' : 'entrega sob consulta. Envie e a equipe avalia frete e prazo.');
     }
     st.classList.toggle('ok', ok); st.lastElementChild.innerHTML = txt;
@@ -477,15 +500,56 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
   window.addEventListener('resize', function () { if (innerWidth > 1020) closeSheet(); });
   window.addEventListener('pageshow', closeSheet);
+  var PATHS = (function () { try { return /^https?:$/.test(location.protocol) && window.top === window.self; } catch (e) { return false; } })();
+  var ALIAS = { 'para-sua-obra': 'orcamento', 'fabrica': 'a-empresa', 'empresa': 'a-empresa', 'sobre': 'a-empresa' };
+  function isRoute(n) { return names.indexOf(n) >= 0 || !!ALIAS[n]; }
+  function curRoute() {
+    var h = PATHS ? decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g, '')) : (location.hash || '').slice(1);
+    return h || 'inicio';
+  }
+  function go(n) {
+    if (PATHS) { history.pushState(null, '', n === 'inicio' ? '/' : '/' + n); show(); }
+    else location.hash = n;
+  }
+  if (PATHS) {
+    // links antigos com # (favoritos, mensagens) viram o endereço da página
+    var hh = (location.hash || '').slice(1);
+    if (location.pathname === '/' && hh && isRoute(hh)) history.replaceState(null, '', '/' + (ALIAS[hh] || hh));
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var el = e.target.closest('a[href^="#"]'); if (!el) return;
+      var n = el.getAttribute('href').slice(1);
+      if (!isRoute(n)) return;
+      e.preventDefault(); go(ALIAS[n] || n);
+    });
+    window.addEventListener('popstate', show);
+    window.addEventListener('hashchange', function () { var n = (location.hash || '').slice(1); if (isRoute(n)) { history.replaceState(null, '', '/' + (ALIAS[n] || n)); show(); } });
+  }
+  var SEO = {
+    'inicio': ['Bloco de concreto em Santa Rita – PB | QualiBlocos', 'Fábrica de blocos de concreto em Santa Rita, na Grande João Pessoa: bloco estrutural, bloco de vedação, canaletas e cobogós. Calcule a quantidade e peça orçamento pelo WhatsApp.'],
+    'produtos': ['Blocos de concreto, canaletas e cobogós | QualiBlocos · Santa Rita – PB', 'Linha de produtos da QualiBlocos: bloco estrutural 14, bloco de vedação 09, canaletas 09 e 14 e cobogós de concreto. Fabricação própria em Santa Rita, Paraíba.'],
+    'bloco-estrutural': ['Bloco estrutural 14x19x39 na Grande João Pessoa | QualiBlocos', 'Bloco de concreto estrutural 14 x 19 x 39 cm para alvenaria estrutural. Ficha técnica, rendimento por m² e orçamento direto com a fábrica em Santa Rita – PB.'],
+    'bloco-de-vedacao': ['Bloco de vedação 09x19x39 em Santa Rita – PB | QualiBlocos', 'Bloco de concreto de vedação 09 x 19 x 39 cm para fechamentos e divisórias. Ficha técnica, rendimento por m² e orçamento pelo WhatsApp.'],
+    'canaletas': ['Canaleta de concreto 09 e 14 | QualiBlocos · Paraíba', 'Canaleta de concreto 09 e 14 x 19 x 30 cm para vergas, contravergas e cintas de amarração. Fabricação própria em Santa Rita – PB.'],
+    'cobogos': ['Cobogó de concreto na Paraíba | QualiBlocos', 'Cobogós de concreto para muros, fachadas e ventilação. Diversos modelos: peça o catálogo à fábrica pelo WhatsApp.'],
+    'calculadora': ['Calculadora de blocos de concreto por m² | QualiBlocos', 'Calcule quantos blocos de concreto e canaletas sua parede ou muro precisa, descontando portas e janelas, e peça o orçamento pelo WhatsApp.'],
+    'orcamento': ['Orçamento de blocos de concreto | QualiBlocos · Santa Rita – PB', 'Monte seu pedido de blocos, canaletas e cobogós e envie direto para a fábrica pelo WhatsApp.'],
+    'para-empresas': ['Blocos de concreto para construtoras | QualiBlocos · Grande João Pessoa', 'Proposta comercial para construtoras, empreiteiras e depósitos: informe volume, frequência e local de entrega e receba a proposta pelo WhatsApp.'],
+    'a-empresa': ['Fábrica de blocos de concreto em Santa Rita – PB | A empresa · QualiBlocos', 'Conheça a QualiBlocos, fábrica de blocos de concreto em Santa Rita, na Grande João Pessoa: missão, visão e valores.'],
+    'contato': ['Onde estamos: fábrica em Santa Rita – PB | QualiBlocos', 'Endereço da fábrica em Santa Rita – PB, WhatsApp e consulta de entrega pelo CEP da obra.']
+  };
+  var mDesc = $('meta[name="description"]'), mCanon = $('link[rel="canonical"]');
   function show() {
-    var h = (location.hash || '#inicio').slice(1) || 'inicio';
+    var h = curRoute();
     if (h === 'main' || h === 'top') return;
-    var ALIAS = { 'para-sua-obra': 'orcamento', 'fabrica': 'a-empresa', 'empresa': 'a-empresa', 'sobre': 'a-empresa' };
-    if (ALIAS[h]) { history.replaceState(null, '', '#' + ALIAS[h]); h = ALIAS[h]; }
+    if (ALIAS[h]) { h = ALIAS[h]; history.replaceState(null, '', PATHS ? '/' + h : '#' + h); }
     if (names.indexOf(h) < 0) h = '404';
     document.body.className = document.body.className.replace(/(^|\s)r-\S+/g, '').trim() + ' r-' + h;
     routes.forEach(function (r) { r.classList.toggle('on', r.dataset.route === h); });
-    var cur = routes[names.indexOf(h)]; document.title = cur.dataset.title;
+    var cur = routes[names.indexOf(h)], seo = SEO[h];
+    document.title = seo ? seo[0] : cur.dataset.title;
+    if (mDesc && seo) mDesc.setAttribute('content', seo[1]);
+    if (mCanon && PATHS) mCanon.href = location.origin + (h === 'inicio' ? '/' : '/' + h);
     var group = BY_SLUG[h] ? 'produtos' : h;
     $$('.nav a, .sheet nav a, .tabbar a').forEach(function (a) { var t = a.getAttribute('href').slice(1); if (t === group) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     closeSheet();
@@ -496,6 +560,6 @@
     if (h === 'orcamento') setTimeout(focusQty, 60);
     armReveal(cur);
   }
-  window.addEventListener('hashchange', show);
+  if (!PATHS) window.addEventListener('hashchange', show);
   renderCart(); show();
 })();

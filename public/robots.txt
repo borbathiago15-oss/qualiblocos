@@ -1,2 +1,9 @@
+# Prévia: o Google não indexa. Os robôs de pré-visualização de link (WhatsApp, Facebook) podem ler a página para mostrar o cartão com a marca.
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
 User-agent: *
 Disallow: /

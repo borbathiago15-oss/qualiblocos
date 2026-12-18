@@ -586,3 +586,26 @@ input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(180,35
 @media (max-width:1020px){.emp{grid-template-columns:minmax(0,1fr);gap:32px}.emp-img{position:static;aspect-ratio:16/10}.vals{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.mv{grid-template-columns:minmax(0,1fr)}.mv-c{padding:24px}.mv-c p{font-size:1.15rem}.vals{grid-template-columns:minmax(0,1fr)}.emp-cta{padding:28px 22px}}
 .emp-cta{background:var(--paper);border:1px solid var(--line);box-shadow:0 30px 60px -45px rgba(27,31,39,.35)}
+
+/* v2.6 · ficha técnica, WhatsApp direto, entrega */
+.ficha-t{margin:22px 0 4px;border:1px solid var(--line);border-radius:16px;background:var(--paper);overflow:hidden}
+.ficha-t h2{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-family:var(--f-m);color:var(--blue);margin:0;padding:14px 18px;border-bottom:2px solid var(--navy)}
+.ficha-t dl{margin:0}
+.ficha-t dl>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;padding:12px 18px;border-top:1px solid var(--line)}
+.ficha-t dl>div:first-child{border-top:0}
+.ficha-t dt{font-size:.82rem;font-weight:650;color:var(--ink-3);padding-top:2px}
+.ficha-t dd{margin:0;font-weight:550;color:var(--ink)}
+.ficha-t [data-fmed]{font-family:var(--f-m);font-weight:600;color:var(--navy)}
+.ficha-t .att{background:#FFF8E1}
+.ficha-t .att dd{color:#6B4E00}
+.ficha-t .fnote{margin:0;padding:10px 18px;font-size:.8rem;color:var(--ink-3);border-top:1px solid var(--line);background:var(--cim)}
+.buyhint{font-size:.85rem;color:var(--ink-3);margin:10px 0 0}
+.entrega{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.entrega h4{font-size:.9rem;margin:0 0 8px;color:var(--navy)}
+.cidades{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cidades li{display:flex;justify-content:space-between;gap:12px;font-size:.92rem}
+.cidades li span{color:var(--ink-3)}
+.cbar .cbadd{width:44px;padding:0;flex:none;background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.cbar{gap:8px}
+@media (max-width:760px){.ficha-t dl>div{grid-template-columns:minmax(0,1fr);gap:2px}}
+#calcWa,#calcAdd{white-space:normal;height:auto;min-height:52px;padding-top:12px;padding-bottom:12px;text-align:center;line-height:1.25}

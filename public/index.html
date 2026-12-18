@@ -5,8 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- PRÉVIA: remover a linha abaixo quando o site for aprovado e publicado de verdade -->
 <meta name="robots" content="noindex, nofollow">
-<title>QualiBlocos · Blocos de concreto direto da fábrica</title>
-<meta name="description" content="Fábrica de blocos de concreto: bloco estrutural, bloco de vedação, canaletas e cobogós. Calcule a quantidade e peça seu orçamento direto com a fábrica.">
+<title>Bloco de concreto em Santa Rita – PB | QualiBlocos</title>
+<meta name="description" content="Fábrica de blocos de concreto em Santa Rita, na Grande João Pessoa: bloco estrutural, bloco de vedação, canaletas e cobogós. Calcule a quantidade e peça orçamento pelo WhatsApp.">
+<link rel="canonical" href="https://qualiblocos.vercel.app/">
+<meta name="theme-color" content="#0B1E4A">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="QualiBlocos">
+<meta property="og:title" content="QualiBlocos · Blocos de concreto em Santa Rita – PB">
+<meta property="og:description" content="Bloco estrutural, bloco de vedação, canaletas e cobogós. Da pequena obra à grande construção. Orçamento direto com a fábrica pelo WhatsApp.">
+<meta property="og:url" content="https://qualiblocos.vercel.app/">
+<meta property="og:image" content="https://qualiblocos.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QualiBlocos · Blocos de concreto em Santa Rita – PB">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -212,6 +228,9 @@
           <div class="err" id="regErr" role="alert">Informe um CEP válido e a cidade.</div>
           <a class="btn btn-n" id="regSend" href="https://wa.me/5583996194051" style="width:100%"><svg class="ic"><use href="#i-wa"/></svg>Confirmar entrega com a fábrica</a>
           <p class="sub" style="margin:12px 0 0;font-size:.85rem">Frete e prazo são informados pela equipe comercial para cada pedido.</p>
+          <div class="entrega" data-if="cidades"><h4>Cidades atendidas</h4><ul class="cidades" data-cidades></ul></div>
+          <div class="entrega" data-if="frete"><h4>Como o frete é calculado</h4><p data-info="frete"></p></div>
+          <div class="entrega" data-if="carregamento"><h4>Retirada na fábrica: horário de carregamento</h4><p data-info="carregamento"></p></div>
         </form>
       </div>
     </div>
@@ -290,7 +309,8 @@
           <div><b>Canaletas</b><span id="rCan">0</span></div>
           <div><b>Área líquida</b><span id="rArea">0</span></div>
         </div>
-        <button class="btn btn-y" type="button" id="calcAdd" style="width:100%"><svg class="ic"><use href="#i-doc"/></svg>Adicionar ao orçamento</button>
+        <a class="btn btn-y" id="calcWa" href="https://wa.me/5583996194051" style="width:100%"><svg class="ic"><use href="#i-wa"/></svg>Pedir orçamento desta quantidade no WhatsApp</a>
+        <button class="btn btn-o" type="button" id="calcAdd" style="width:100%;margin-top:10px"><svg class="ic"><use href="#i-doc"/></svg>Adicionar ao orçamento com outros produtos</button>
         <p class="estim"><b>É uma estimativa.</b> A conta é feita fileira por fileira; bloco cortado conta como inteiro. A fábrica confere a quantidade final no orçamento.</p>
         <div class="params" id="params"></div>
       </div>
@@ -352,8 +372,8 @@
   <section class="sec" style="padding-top:56px"><div class="wrap emp">
     <div class="emp-txt rv">
       <p>A Grande João Pessoa vive um ciclo de expansão. Novos loteamentos, condomínios, galpões e obras públicas puxam a demanda por material de construção todos os dias, e quem constrói precisa de bloco com medida certa, entrega no prazo e preço fechado sem surpresa.</p>
-      <p>A QualiBlocos nasceu em Santa Rita, no coração dessa região, para atender essa demanda de perto. Fabricação própria de <a href="#bloco-estrutural">bloco estrutural</a>, <a href="#bloco-de-vedacao">bloco de vedação</a>, <a href="#canaletas">canaletas</a> e <a href="#cobogos">cobogós</a>, com produção, cura e carregamento no mesmo galpão <span class="val">validar</span> e acesso para caminhões.</p>
-      <p>Ser uma empresa nova não é escondido aqui. É o compromisso de fazer certo desde o primeiro lote: processo aberto, medida conferida, orçamento direto com a fábrica pelo WhatsApp e reposição do que chegar fora do padrão, conforme a regra combinada no orçamento <span class="val">validar</span>.</p>
+      <p>A QualiBlocos nasceu em Santa Rita, no coração dessa região, para atender essa demanda de perto. Fabricação própria de <a href="#bloco-estrutural">bloco estrutural</a>, <a href="#bloco-de-vedacao">bloco de vedação</a>, <a href="#canaletas">canaletas</a> e <a href="#cobogos">cobogós</a>, com produção, cura e carregamento no mesmo galpão e acesso para caminhões.</p>
+      <p>Ser uma empresa nova não é escondido aqui. É o compromisso de fazer certo desde o primeiro lote: processo aberto, medida conferida, orçamento direto com a fábrica pelo WhatsApp e reposição do que chegar fora do padrão, conforme a regra combinada no orçamento.</p>
       <p class="emp-sig">Da pequena obra à grande construção, a QualiBlocos quer ser a fábrica que a região chama pelo nome.</p>
     </div>
     <figure class="emp-img rv"><img src="img/i-fabrica.webp" alt="Pátio de fábrica com blocos de concreto em cura" loading="lazy"></figure>
@@ -524,7 +544,7 @@
   <a class="wa" href="https://wa.me/5583996194051?text=Ol%C3%A1%2C%20QualiBlocos!"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a>
 </nav>
 
-<div class="cbar" id="cbar" aria-hidden="true"><div><b id="cbN">0</b> blocos<span id="cbC"></span></div><button class="btn btn-y btn-s" type="button" id="cbAdd">Adicionar ao orçamento</button></div>
+<div class="cbar" id="cbar" aria-hidden="true"><div><b id="cbN">0</b> blocos<span id="cbC"></span></div><button class="btn btn-o btn-s cbadd" type="button" id="cbAdd" aria-label="Adicionar ao orçamento"><svg class="ic"><use href="#i-doc"/></svg></button><a class="btn btn-y btn-s" id="cbWa" href="https://wa.me/5583996194051"><svg class="ic"><use href="#i-wa"/></svg>Orçar</a></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastTxt"></span><a href="#orcamento">Ver orçamento</a></div>
 

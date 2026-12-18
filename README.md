@@ -11,7 +11,7 @@ Site estático (HTML, CSS e JavaScript, sem framework e sem etapa de build), pub
 
 ```
 public/            ← tudo o que vai ao ar (a Vercel serve esta pasta)
-  index.html       ← todas as páginas (rotas por #: #produtos, #calculadora …)
+  index.html       ← todas as páginas; no site publicado cada uma tem endereço próprio (/bloco-estrutural, /calculadora …)
   styles.css       ← design system (cores, tipografia, componentes)
   app.js           ← dados da empresa, produtos, calculadora, orçamento, PJ
   js/qb3d.js       ← modelos 3D dos produtos (three.js)
@@ -24,16 +24,19 @@ vercel.json        ← configuração da Vercel (pasta public, cache, cabeçalho
 
 ## Páginas
 
-| Rota | Conteúdo |
+No site publicado as páginas têm endereço real (`/bloco-estrutural`), que funciona ao compartilhar, colar no navegador ou salvar nos favoritos. Links antigos com `#` são convertidos. Na prévia do Claude e em arquivo local o site usa `#`.
+
+| Página | Conteúdo |
 |---|---|
-| `#inicio` | Topo com ficha dos produtos, produtos, comparativo estrutural × vedação, calculadora, faixa para empresas, onde estamos |
-| `#produtos` | Linha completa |
-| `#bloco-estrutural` · `#bloco-de-vedacao` · `#canaletas` · `#cobogos` | Página de cada produto (3D, medidas, aplicações, cuidados) |
-| `#calculadora` | Conta rápida ou parede por parede → orçamento |
-| `#orcamento` | Carrinho → mensagem pronta no WhatsApp |
-| `#para-empresas` | Pedido de proposta em 3 etapas → WhatsApp |
-| `#contato` | Onde estamos |
-| `#qualidade` · `#privacidade` | Institucional |
+| `/` | Topo com ficha dos produtos, produtos, comparativo estrutural × vedação, calculadora, faixa para empresas, onde estamos |
+| `/produtos` | Linha completa |
+| `/bloco-estrutural` · `/bloco-de-vedacao` · `/canaletas` · `/cobogos` | Página de cada produto: 3D, ficha técnica, aplicações e orçamento direto no WhatsApp |
+| `/calculadora` | Conta rápida ou parede por parede → orçamento |
+| `/orcamento` | Carrinho → mensagem pronta no WhatsApp |
+| `/para-empresas` | Pedido de proposta em 3 etapas → WhatsApp |
+| `/contato` | Onde estamos |
+| `/a-empresa` | História, missão, visão e valores |
+| `/qualidade` · `/privacidade` | Institucional |
 
 ## Como editar
 
@@ -41,15 +44,18 @@ vercel.json        ← configuração da Vercel (pasta public, cache, cabeçalho
 ```js
 var INFO = {
   endereco: '…',
-  horario: '',      // preencher → aparece em "Onde estamos" e Contato
-  cidades: [],      // cidades com entrega confirmada → a checagem por CEP marca "cidade atendida"
+  horario: '',      // preencher → aparece em "Onde estamos" e nas Perguntas de balcão
+  resposta: '', pagamento: '',  // Perguntas de balcão
+  frete: '',        // como o frete é calculado → Onde estamos
+  carregamento: '', // horário de carregamento para retirada → Onde estamos
+  cidades: [],      // [{ nome, prazo }] com entrega confirmada → lista em Onde estamos + checagem por CEP
   depoimentos: []   // { nome, obra, texto } — só com autorização → mostra a seção "Quem já comprou"
 };
 ```
 Campo vazio = bloco escondido. Nada aparece sem dado real.
 
 ### Produtos — `public/app.js`, objeto `PROD`
-Medidas (`L`, `A`, `W` em cm), textos, aplicações, cuidados e imagens:
+Medidas (`L`, `A`, `W` em cm), textos, aplicações, cuidados e imagens. A ficha técnica de cada produto fica no objeto `FICHA` e a mensagem do botão de WhatsApp em `WAMSG`:
 - `img` = desenho 3D;
 - `photo` = foto do card;
 - `use` = foto de aplicação na página do produto.
@@ -68,6 +74,9 @@ Substitua o arquivo em `public/img/` mantendo o mesmo nome. Formato WebP, de 120
 | `i-vaos.webp` | Chamada da calculadora |
 | `i-paletes.webp` | Fundo da faixa "Para empresas" |
 | `i-palete.webp` | Onde estamos |
+
+## Compartilhamento
+`og.jpg` (1200 × 630) é a imagem do link no WhatsApp; `favicon.ico`, `favicon-32.png` e `apple-touch-icon.png` são os ícones. As URLs absolutas (`og:image`, `og:url`, `canonical`) apontam para `qualiblocos.vercel.app` e mudam quando houver domínio próprio.
 
 ## Rodar localmente
 ```bash

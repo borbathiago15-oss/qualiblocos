@@ -6,7 +6,8 @@ Enquanto algum item abaixo estiver aberto, o site fica em **prévia**: com `noin
 - [ ] Trocar **todas** as imagens `public/img/i-*.webp` por fotos da QualiBlocos (pátio, produtos, máquina, carga, fachada)
 - [ ] Confirmar o comprimento dos blocos (39 cm) com a fábrica
 - [ ] Conferir CNPJ e CEP no comprovante de inscrição da Receita
-- [ ] Preencher `INFO.horario` e `INFO.cidades` em `app.js`
+- [ ] Preencher em `app.js` (`INFO`): `horario`, `resposta`, `pagamento`, `cidades` (com prazo), `frete`, `carregamento`
+- [ ] Peso e resistência na ficha técnica (`FICHA`), só com dado validado ou laudo
 - [ ] Modelos de cobogó com medidas
 - [ ] Remover as etiquetas "validar" que já foram confirmadas (`<span class="val">`)
 - [ ] Revisar a Política de Privacidade (hospedagem: Vercel; ferramentas de estatística, se houver)
@@ -20,7 +21,8 @@ Enquanto algum item abaixo estiver aberto, o site fica em **prévia**: com `noin
   Allow: /
   Sitemap: https://DOMINIO/sitemap.xml
   ```
-- [ ] Criar `sitemap.xml`, canonical, Open Graph e JSON-LD `LocalBusiness`
+- [ ] Trocar `qualiblocos.vercel.app` pelo domínio final em `canonical`, `og:url` e `og:image` (`index.html`)
+- [ ] Criar `sitemap.xml` com os endereços das páginas e JSON-LD `LocalBusiness`
 - [ ] Domínio: Vercel → Project → Settings → Domains → adicionar; no registro.br, apontar o DNS conforme a Vercel indicar
 - [ ] Perfil da Empresa no Google com o mesmo endereço e telefone do site
 
