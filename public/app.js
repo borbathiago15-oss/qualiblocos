@@ -480,7 +480,7 @@
   function show() {
     var h = (location.hash || '#inicio').slice(1) || 'inicio';
     if (h === 'main' || h === 'top') return;
-    var ALIAS = { 'para-sua-obra': 'orcamento', 'fabrica': 'contato' };
+    var ALIAS = { 'para-sua-obra': 'orcamento', 'fabrica': 'a-empresa', 'empresa': 'a-empresa', 'sobre': 'a-empresa' };
     if (ALIAS[h]) { history.replaceState(null, '', '#' + ALIAS[h]); h = ALIAS[h]; }
     if (names.indexOf(h) < 0) h = '404';
     document.body.className = document.body.className.replace(/(^|\s)r-\S+/g, '').trim() + ' r-' + h;

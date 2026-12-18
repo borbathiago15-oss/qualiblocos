@@ -566,3 +566,23 @@ input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(180,35
 .qmod input{min-height:44px;padding:8px 10px}
 .mode{flex-wrap:wrap}.mode button{padding:0 14px}
 .mode button{white-space:nowrap}@media (max-width:760px){.mode button{padding:0 8px;font-size:.84rem}}
+
+/* página A empresa */
+.emp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:start}
+.emp-txt p{font-size:1.08rem;line-height:1.7;color:var(--ink-2);margin:0 0 18px;max-width:640px}
+.emp-txt .emp-sig{font-family:var(--f-d);font-stretch:108%;font-weight:800;font-size:1.35rem;line-height:1.3;color:var(--navy);border-left:4px solid var(--yel);padding-left:16px;margin-top:28px}
+.emp-img{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/5;position:sticky;top:96px}
+.emp-img img{width:100%;height:100%;object-fit:cover}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mv-c{background:var(--cim);border-radius:20px;padding:32px;border-top:4px solid var(--blue)}
+.mv-c .mono{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:700}
+.mv-c p{font-family:var(--f-d);font-size:1.3rem;line-height:1.4;color:var(--ink);margin:12px 0 0;font-weight:650}
+.vals{list-style:none;counter-reset:v;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.vals li{counter-increment:v;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 20px 20px 64px;position:relative;min-height:84px;display:flex;align-items:center}
+.vals li:before{content:counter(v,decimal-leading-zero);position:absolute;left:20px;top:50%;transform:translateY(-50%);font:700 1rem var(--f-m);color:var(--blue)}
+.vals b{font-weight:650;color:var(--ink)}
+.emp-cta{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;background:var(--cim);border-radius:24px;padding:40px}
+.emp-cta p{color:var(--ink-2);margin:8px 0 0;max-width:560px}
+@media (max-width:1020px){.emp{grid-template-columns:minmax(0,1fr);gap:32px}.emp-img{position:static;aspect-ratio:16/10}.vals{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.mv{grid-template-columns:minmax(0,1fr)}.mv-c{padding:24px}.mv-c p{font-size:1.15rem}.vals{grid-template-columns:minmax(0,1fr)}.emp-cta{padding:28px 22px}}
+.emp-cta{background:var(--paper);border:1px solid var(--line);box-shadow:0 30px 60px -45px rgba(27,31,39,.35)}
